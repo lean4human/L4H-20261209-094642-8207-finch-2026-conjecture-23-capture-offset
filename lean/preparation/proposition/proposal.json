@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k\\ge 2$, let $(x_n)_{n\\ge 1}$ be the sequence in $\\mathbb{Z}/3\\mathbb{Z}$ given by\n$$\nx_1=\\cdots=x_{k-1}=0,\\qquad x_k=1,\\qquad\nx_n=x_{n-1}+x_{n-k}^2\\quad(n\\ge k+1).\n$$",
+      "id": "sequence",
+      "lean_fragment": "def finchSourceSequence (k : ℕ) (x : ℕ → ZMod 3) : Prop :=\n  (∀ n : ℕ, 1 ≤ n → n < k → x n = 0) ∧\n  x k = 1 ∧\n  (∀ n : ℕ, k + 1 ≤ n → x n = x (n - 1) + x (n - k) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N_A(k)$ be its least positive eventual period, the least integer $p\\ge 1$ for which there is an integer $m\\ge 0$ with $x_{n+p}=x_n$ for all $n>m$.",
+      "id": "least-eventual-period",
+      "lean_fragment": "def finchIsEventualPeriod (x : ℕ → ZMod 3) (p : ℕ) : Prop :=\n  0 < p ∧ ∃ μ : ℕ, ∀ n : ℕ, μ < n → x (n + p) = x n\n\n/-- The least positive eventual period N_A(k), expressed without a partial minimum. -/\ndef finchHasLeastEventualPeriod (x : ℕ → ZMod 3) (p : ℕ) : Prop :=\n  IsLeast {q : ℕ | finchIsEventualPeriod x q} p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $k\\equiv 2$ or $3\\pmod 4$ and $N_A(k)=4$.",
+      "id": "conjecture-domain",
+      "lean_fragment": "(∀ k : ℕ, ∀ x : ℕ → ZMod 3,\n    2 ≤ k → finchSourceSequence k x →\n    (k % 4 = 2 ∨ k % 4 = 3) → finchHasLeastEventualPeriod x 4 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $G=\\lceil (k-1)/4\\rceil$.",
+      "id": "gap-count",
+      "lean_fragment": "def finchGaps (k : ℕ) : ℕ := (k - 1 + 3) / 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A run with $G$ gaps starts at an integer $r\\ge k+1$ and has zeros exactly at $r,r+4,\\ldots,r+4G$ within the interval $[r,r+4G]$.",
+      "id": "zero-run",
+      "lean_fragment": "def finchIsRun (k : ℕ) (x : ℕ → ZMod 3) (r g : ℕ) : Prop :=\n  k + 1 ≤ r ∧ 1 ≤ g ∧\n  (∀ i : ℕ, i ≤ g → x (r + 4 * i) = 0) ∧\n  (∀ n : ℕ, r < n → n < r + 4 * g → (n - r) % 4 ≠ 0 → x n ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $z(k)$ be the least endpoint $r+4G$ of such a run",
+      "id": "capture-endpoint",
+      "lean_fragment": "def finchIsCapturePoint (k : ℕ) (x : ℕ → ZMod 3) (z : ℕ) : Prop :=\n  IsLeast {t : ℕ | ∃ r : ℕ, finchIsRun k x r (finchGaps k) ∧ t = r + 4 * finchGaps k} z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\mu_A(k)$ be the least integer $\\mu\\ge 0$ with $x_{n+4}=x_n$ for every $n>\\mu$.",
+      "id": "least-preperiod",
+      "lean_fragment": "def finchIsPreperiod (x : ℕ → ZMod 3) (μ : ℕ) : Prop :=\n  IsLeast {m : ℕ | ∀ n : ℕ, m < n → x (n + 4) = x n} μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every such $k$,\n$$\nz(k)-\\mu_A(k)=6.\n$$",
+      "id": "offset",
+      "lean_fragment": "∃ z : ℕ, ∃ μ : ℕ,\n      finchIsCapturePoint k x z ∧ finchIsPreperiod x μ ∧ (z : ℤ) - (μ : ℤ) = 6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3177bcf0029bbef1f52de713546be3d671a6ca1f",
+  "reading": {
+    "en": {
+      "contribution": "The proposition fixes the seeded recurrence modulo three, least positive eventual period four, and the two residue classes. It relates the least eligible run endpoint to the least nonnegative periodicity threshold.",
+      "credit": "Steven Finch posed Conjecture 23 in arXiv:2610.34300v1, §7, page 9. TrureTuring's fixed result formalizes the counterexample at k = 2, with capture endpoint nine and preperiod zero.",
+      "motivation": "Finch asks if the first completed zero run long enough for capture always ends six indices after the start threshold for the eventual four-cycle.",
+      "statement": "For each integer $k\\ge 2$, let $(x_n)_{n\\ge 1}$ be the sequence in $\\mathbb{Z}/3\\mathbb{Z}$ given by\n$$\nx_1=\\cdots=x_{k-1}=0,\\qquad x_k=1,\\qquad\nx_n=x_{n-1}+x_{n-k}^2\\quad(n\\ge k+1).\n$$\nLet $N_A(k)$ be its least positive eventual period, the least integer $p\\ge 1$ for which there is an integer $m\\ge 0$ with $x_{n+p}=x_n$ for all $n>m$.\n\nSuppose $k\\equiv 2$ or $3\\pmod 4$ and $N_A(k)=4$. Put $G=\\lceil (k-1)/4\\rceil$. A run with $G$ gaps starts at an integer $r\\ge k+1$ and has zeros exactly at $r,r+4,\\ldots,r+4G$ within the interval $[r,r+4G]$. Let $z(k)$ be the least endpoint $r+4G$ of such a run, and let $\\mu_A(k)$ be the least integer $\\mu\\ge 0$ with $x_{n+4}=x_n$ for every $n>\\mu$.\n\nThe conjecture asserts that for every such $k$,\n$$\nz(k)-\\mu_A(k)=6.\n$$",
+      "title": "Finch’s Conjecture 23 on the capture point and preperiod of recurrence (A)"
+    },
+    "zh": {
+      "contribution": "目标保留模三递推及其初值、最小正最终周期为四和两个同余类，并以合格零串的最小终点与最小非负预周期写出等式。",
+      "credit": "Steven Finch 在 arXiv:2610.34300v1 第 7 节第 9 页提出猜想 23。TrureTuring 的固定声明形式化了 k = 2 的反例，其捕获点为九，预周期为零。",
+      "motivation": "Finch 问递推 (A) 中首个达到捕获长度的零串，其终点指标是否总比四周期的最小预周期大六。",
+      "statement": "对每个整数 $k\\ge 2$，在 $\\mathbb{Z}/3\\mathbb{Z}$ 中定义序列 $(x_n)_{n\\ge 1}$：\n$$\nx_1=\\cdots=x_{k-1}=0,\\qquad x_k=1,\\qquad\nx_n=x_{n-1}+x_{n-k}^2\\quad(n\\ge k+1).\n$$\n记 $N_A(k)$ 为最小的整数 $p\\ge 1$，使得存在整数 $m\\ge 0$，对所有 $n>m$ 均有 $x_{n+p}=x_n$。\n\n设 $k\\equiv 2$ 或 $3\\pmod 4$，且 $N_A(k)=4$。令 $G=\\lceil (k-1)/4\\rceil$。有 $G$ 个间隔的零串从整数 $r\\ge k+1$ 开始，区间 $[r,r+4G]$ 内的零恰好位于 $r,r+4,\\ldots,r+4G$。记 $z(k)$ 为这类零串的最小终点 $r+4G$，并记 $\\mu_A(k)$ 为使所有 $n>\\mu$ 均满足 $x_{n+4}=x_n$ 的最小整数 $\\mu\\ge 0$。\n\n猜想断言，对每个满足上述条件的 $k$，都有\n$$\nz(k)-\\mu_A(k)=6.\n$$",
+      "title": "Finch 关于递推 (A) 捕获点与预周期之差的猜想 23"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-094642-8207-finch-2026-conjecture-23-capture-offset",
+  "review_scope": {
+    "boundary_cases": "The recurrence first applies at n = k + 1. Index zero is unused, a run may continue beyond its endpoints, and the strict n > μ test admits μ = 0. The accompanying last-disagreement paraphrase presupposes a disagreement, whereas the explicit first sentence of Definition 22 covers the purely periodic k = 2 case.",
+    "correspondence": {
+      "conclusion": "The target requires both least indices to exist and their difference in ℤ to equal six. This is the direction of the conjecture as stated.",
+      "correspondence": "Positive-index recursion gives existence and uniqueness by induction. The period hypothesis and capture criterion supply the two nonempty candidate sets. IsLeast pins their unique minima, so the existential clause is exactly the conjectured identity for the source sequence.",
+      "definitions": "The definitions encode the seeded sequence in ZMod 3, positive eventual periods, the ceiling gap count, the exact zero run, and the two least natural indices.",
+      "hypotheses": "Every k is at least two. The source sequence satisfies recurrence (A), k has remainder two or three modulo four, and the least positive eventual period is four.",
+      "reviewer": "site-review-yPhVvYvIaE_ZkTM11vD0Zot6DcxzxL1Ka3d897SGzDE",
+      "scope": "The target covers Finch's original Conjecture 23, including k = 2. Remark 24 gives a local restatement and page 10 reports examples of the same conjecture. Remark 20 asks a separate run-attainment question.",
+      "source_statement": "Steven Finch, Three Quadratic Recurrences Modulo 3: What We Can Prove and What We Can Guess, arXiv:2610.34300v1, §7, page 9, Conjecture 23 and Definitions 21–22, using §1 and Definition 15."
+    },
+    "dependencies": "The original PDF provides the recurrence in §1 and §7, the period-four shapes and capture criterion in Propositions 12–13, the run in Definition 15, and the two minima in Definitions 21–22. The Lean statement independently expresses all these data in the frozen target.",
+    "domains": "The guards restrict natural k and sequence arguments to the original positive domains. The values lie in ZMod 3, the two least indices are natural, and subtraction takes place in ℤ.",
+    "nonvacuity": "For every k ≥ 2 the initial data and recursion determine the positive-index sequence. The k = 2 recurrence witnesses the full hypothesis, with period four, G = 1, least capture endpoint nine, and least preperiod zero.",
+    "preparer": "site-publication-3177bcf0029bbef1f52de713546be3d671a6ca1f",
+    "reviewer": "site-review-yPhVvYvIaE_ZkTM11vD0Zot6DcxzxL1Ka3d897SGzDE",
+    "source_sha256": "109dc9b78f3df8d29750915c59b05680d659511a872d9a6c49a7d3f9be7019a9",
+    "target_digest": "fb9cdf60f77549f2ffd70eb32c542be878d061a186f5a1f4b2ad41c28614f15b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Steven Finch"
+    ],
+    "locator": "§7, Conjecture 23 and Definitions 21–22, printed and PDF p. 9. Definition 15 begins on p. 6.",
+    "path": "README.md",
+    "prior_credit": "Steven Finch posed Conjecture 23 in arXiv:2610.34300v1 and gave numerical evidence on p. 10. The TrureTuring team formalized the counterexample at k = 2, where the least eventual period is 4, the preperiod is 0, and the least capture endpoint is 9.",
+    "revision": "3177bcf0029bbef1f52de713546be3d671a6ca1f",
+    "sha256": "109dc9b78f3df8d29750915c59b05680d659511a872d9a6c49a7d3f9be7019a9"
+  },
+  "source_digest": "109dc9b78f3df8d29750915c59b05680d659511a872d9a6c49a7d3f9be7019a9",
+  "sources": {
+    "README.md": {
+      "sha256": "109dc9b78f3df8d29750915c59b05680d659511a872d9a6c49a7d3f9be7019a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.ZMod.Basic\nimport Mathlib.Order.Bounds.Defs\n\n/-- Recurrence (A) on the source's positive indices. Index zero is unused. -/\ndef finchSourceSequence (k : ℕ) (x : ℕ → ZMod 3) : Prop :=\n  (∀ n : ℕ, 1 ≤ n → n < k → x n = 0) ∧\n  x k = 1 ∧\n  (∀ n : ℕ, k + 1 ≤ n → x n = x (n - 1) + x (n - k) ^ 2)\n\n/-- A positive eventual period, with the source's strict pre-period inequality. -/\ndef finchIsEventualPeriod (x : ℕ → ZMod 3) (p : ℕ) : Prop :=\n  0 < p ∧ ∃ μ : ℕ, ∀ n : ℕ, μ < n → x (n + p) = x n\n\n/-- The least positive eventual period N_A(k), expressed without a partial minimum. -/\ndef finchHasLeastEventualPeriod (x : ℕ → ZMod 3) (p : ℕ) : Prop :=\n  IsLeast {q : ℕ | finchIsEventualPeriod x q} p\n\n/-- The exact natural-number ceiling of (k - 1) / 4, used only for k ≥ 2. -/\ndef finchGaps (k : ℕ) : ℕ := (k - 1 + 3) / 4\n\n/-- Definition 15: g gaps, with no additional zeros between consecutive listed zeros. -/\ndef finchIsRun (k : ℕ) (x : ℕ → ZMod 3) (r g : ℕ) : Prop :=\n  k + 1 ≤ r ∧ 1 ≤ g ∧\n  (∀ i : ℕ, i ≤ g → x (r + 4 * i) = 0) ∧\n  (∀ n : ℕ, r < n → n < r + 4 * g → (n - r) % 4 ≠ 0 → x n ≠ 0)\n\n/-- Definition 21: the least endpoint of a run with G gaps. -/\ndef finchIsCapturePoint (k : ℕ) (x : ℕ → ZMod 3) (z : ℕ) : Prop :=\n  IsLeast {t : ℕ | ∃ r : ℕ, finchIsRun k x r (finchGaps k) ∧ t = r + 4 * finchGaps k} z\n\n/-- Definition 22: the least μ ≥ 0 after which x is four-periodic. -/\ndef finchIsPreperiod (x : ℕ → ZMod 3) (μ : ℕ) : Prop :=\n  IsLeast {m : ℕ | ∀ n : ℕ, m < n → x (n + 4) = x n} μ\n\n/-- Conjecture 23, including existence of the implicitly specified source sequence\nand of the two least indices used in the asserted identity. -/\ndef wishpool_target_prop : Prop :=\n  (∀ k : ℕ, 2 ≤ k → ∃ x : ℕ → ZMod 3, finchSourceSequence k x) ∧\n  (∀ k : ℕ, ∀ x : ℕ → ZMod 3,\n    2 ≤ k → finchSourceSequence k x →\n    (k % 4 = 2 ∨ k % 4 = 3) → finchHasLeastEventualPeriod x 4 →\n    ∃ z : ℕ, ∃ μ : ℕ,\n      finchIsCapturePoint k x z ∧ finchIsPreperiod x μ ∧ (z : ℤ) - (μ : ℤ) = 6)\n",
+    "state": "preparing",
+    "target_digest": "fb9cdf60f77549f2ffd70eb32c542be878d061a186f5a1f4b2ad41c28614f15b"
+  },
+  "target_id": "proposition"
+}

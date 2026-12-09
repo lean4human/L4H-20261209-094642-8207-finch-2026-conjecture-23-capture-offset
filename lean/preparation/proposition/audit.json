@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 2 the seed data are x₁ = 0 and x₂ = 1. Each recurrence input is strictly earlier and positive, leaving x₀ unrestricted.",
+      "clause": "sequence",
+      "conclusion": "Every admissible sequence has the same positive-index terms by induction, so applying the target to every realization represents the single sequence of the paper.",
+      "definitions": "ZMod 3 supplies the exact ring of the recurrence. The first two clauses give the initial zeros and the seed one.",
+      "dependencies": "Section 1 on page 1 sets the index and ring conventions. The setting of §7 on page 9 restates recurrence (A) with k ≥ 2.",
+      "hypotheses": "The initial zeros cover 1 ≤ n < k, the seed is at k, and the quadratic recurrence starts at k + 1.",
+      "nonvacuity": "Choose any value at zero and construct the positive-index sequence by recursion. This supplies the first conjunct independently of eventual period and of the conjectural identity.",
+      "quantifiers": "For every natural k with 2 ≤ k the first conjunct supplies a sequence. The second conjunct ranges over every sequence satisfying this predicate.",
+      "scope_and_credit": "Finch supplies the recurrence. The explicit sequence-existence conjunct records its implicit construction and introduces no additional mathematical hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Period zero is excluded and threshold zero is admitted. A threshold of zero tests every positive index.",
+      "clause": "least-eventual-period",
+      "conclusion": "For each source sequence, finchHasLeastEventualPeriod x 4 states exactly N_A(k) = 4.",
+      "definitions": "IsLeast expresses both membership of the proposed period and its lower-bound property among all positive eventual periods.",
+      "dependencies": "Section 1, page 1 defines the least period and the strict threshold convention. Proposition 12 on page 5 describes the period-four blocks.",
+      "hypotheses": "The proposition instantiates this predicate at p = 4 under the recurrence assumptions, retaining leastness.",
+      "nonvacuity": "The recurrence acts on finitely many k-term blocks, ensuring some positive eventual period. The k = 2 cycle realizes least period four.",
+      "quantifiers": "For each candidate p > 0 the definition asks for a threshold that works for every n strictly beyond it.",
+      "scope_and_credit": "The target uses Finch's least eventual period of the seeded recurrence, including its transient behavior in the threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint k = 2 is included. The values tabulated in the evidence on page 10 give examples within the universal domain.",
+      "clause": "conjecture-domain",
+      "conclusion": "The target asserts the capture and preperiod identity for every k satisfying all the displayed assumptions.",
+      "definitions": "On nonnegative k, natural remainder modulo four gives exactly the representatives in Finch's congruences.",
+      "dependencies": "Section 7 on page 9 fixes k ≥ 2, states the two hypotheses before Definition 21, and repeats them in Conjecture 23.",
+      "hypotheses": "The conjunction of the residue condition and least eventual period four is required for the offset claim.",
+      "nonvacuity": "At k = 2 the recurrence repeats (0,1,1,2) from index one. A sufficiently late zero followed by three nonzeros rules out each smaller positive eventual period.",
+      "quantifiers": "The second conjunct quantifies every k ≥ 2 and every realization before applying the implication for the two admissible residue classes.",
+      "scope_and_credit": "The conjunction and its universal range belong to Finch's conjecture. The later TrureTuring theorem uses one admissible k to negate it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 2 and k = 3 the quotient is one, requiring two zero endpoints separated by four indices.",
+      "clause": "gap-count",
+      "conclusion": "The target uses this exact gap count when it constructs the set of eligible capture endpoints.",
+      "definitions": "For integer a ≥ 1, floor((a + 3)/4) equals ceiling(a/4). Here a is k − 1 and Lean natural division supplies the floor.",
+      "dependencies": "Proposition 13 on page 5 and the setting of §7 on page 9 use the same ceiling. Definition 21 uses it as the required number of gaps.",
+      "hypotheses": "The assumption k ≥ 2 guards the subtraction and ensures the resulting gap count is positive.",
+      "nonvacuity": "The count is attainable at k = 2 by the run from index five to index nine. In general under N_A(k) = 4 the capture criterion gives an eligible run.",
+      "quantifiers": "The required gap count is determined for every k covered by the conjecture and is independent of the chosen run.",
+      "scope_and_credit": "The ceiling is Finch's capture threshold for the two residue classes of Conjecture 23. The bound in Theorem 16 uses a floor for the other residue classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last zero appear at i = 0 and i = g. Values outside the interval are free, allowing a segment of a longer run.",
+      "clause": "zero-run",
+      "conclusion": "A qualifying run has exactly g + 1 zeros within its interval and consecutive gaps of exactly four throughout that interval.",
+      "definitions": "Inside the interval, divisibility of n − r by four is equivalent to being at one of the displayed positions. The strict guards also make the subtraction exact.",
+      "dependencies": "Definition 15 on pages 6–7 specifies the zeros, nonzeros and allowed starts. Section 7 on page 9 reuses that definition.",
+      "hypotheses": "The start is at least k + 1, the gap count g is positive, and the capture test specializes g to finchGaps k.",
+      "nonvacuity": "For k = 2 the segment from five to nine has interior values 1, 1 and 2, and both endpoints are zero.",
+      "quantifiers": "All natural offsets i from zero through g contribute zero positions, and every other strict interior index is checked for nonzero value.",
+      "scope_and_credit": "The run definition is Finch's. The frozen target uses it to identify capture in Conjecture 23 under the two required residue classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 2, r ≥ 3 and the first eligible start is five. The endpoint is nine because the run has one gap.",
+      "clause": "capture-endpoint",
+      "conclusion": "The first witness in the conclusion is the least ending index required by Definition 21.",
+      "definitions": "An endpoint t is represented by a witness r satisfying the run predicate and the equality t = r + 4G.",
+      "dependencies": "Definition 21 on page 9 specifies the endpoint. Its existence follows from the only-if direction of Proposition 13 on page 5.",
+      "hypotheses": "The parent implication imposes the source recurrence, both residue and period conditions, and k ≥ 2 before asking for z.",
+      "nonvacuity": "Under the assumptions Proposition 13 guarantees existence of a run, and the natural endpoint set then has a least member.",
+      "quantifiers": "The set ranges over all endpoints of eligible runs. IsLeast certifies an eligible endpoint that lies below or equals every member.",
+      "scope_and_credit": "Finch defines capture by the end of the earliest qualifying run. The certificate establishes the numerical least endpoint for the boundary case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The purely periodic case has threshold zero. The last-disagreement paraphrase requires an extra convention in that case because the set of disagreements at comparable positive indices is empty.",
+      "clause": "least-preperiod",
+      "conclusion": "The second witness represents precisely the least nonnegative preperiod in the first sentence of Definition 22.",
+      "definitions": "IsLeast requires periodicity past the selected threshold and minimality among all such thresholds.",
+      "dependencies": "Definition 22 on page 9 and the period convention on page 1 both explicitly allow a preperiod of zero.",
+      "hypotheses": "The period is fixed at four in this predicate, as required by the eventual-period hypothesis of Conjecture 23.",
+      "nonvacuity": "Least eventual period four supplies some threshold, which gives a nonempty set of natural thresholds with a least member.",
+      "quantifiers": "Every natural m is a candidate threshold, and membership requires the equality at all n with m < n.",
+      "scope_and_credit": "The target follows Finch's explicit least-threshold definition. TrureTuring computes that threshold as zero for the k = 2 witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 2 both least indices exist and are forced to be z = 9 and μ = 0. Their integer difference is nine.",
+      "clause": "offset",
+      "conclusion": "The frozen claim asserts the positive equality z − μ = 6. The separately pinned certificate proves the negation of this complete claim.",
+      "definitions": "Each witness is a natural index. Both are embedded in ℤ before taking the difference.",
+      "dependencies": "Conjecture 23 on page 9 gives the identity. The pinned TrureTuring module proves the counterexample in theorem result at lines 133–142.",
+      "hypotheses": "The conclusion applies under the seeded recurrence, k ≥ 2, the designated residue condition and least eventual period four.",
+      "nonvacuity": "The k = 2 witness satisfies every premise. Thus the false equality in this case gives a counterexample with all required quantities defined.",
+      "quantifiers": "For each admissible k and source realization, the witnesses z and μ must satisfy both leastness predicates and the identity jointly.",
+      "scope_and_credit": "Steven Finch proposed the identity. TrureTuring supplied the Lean refutation at k = 2. The displayed experiments on page 10 start at k = 3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e648bfe951bd4e1ca058228364bbebd2b0787ebfc4fe57bdab50300acf5f20c2",
+  "repository": "lean4human/L4H-20261209-094642-8207-finch-2026-conjecture-23-capture-offset",
+  "reviewer_operation": "site-review-yPhVvYvIaE_ZkTM11vD0Zot6DcxzxL1Ka3d897SGzDE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete universal claim against Finch's arXiv v1, including the recurrence over residues modulo three, its initial data and existence, the least eventual period and residue guards, the required number and arrangement of zeros, the least capture endpoint and nonnegative preperiod, and the integer offset. The first sentence of Definition 22 governs the purely periodic k = 2 case. The fixed Lean proposition retains the source's positive direction and includes this boundary case. Each clause anchors the compared frozen README wording and frozen Lean text.",
+  "source_digest": "109dc9b78f3df8d29750915c59b05680d659511a872d9a6c49a7d3f9be7019a9",
+  "target_id": "proposition"
+}
