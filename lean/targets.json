@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-094642-8207-finch-2026-conjecture-23-capture-offset",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 2$, let $(x_n)_{n\\ge 1}$ be the sequence in $\\mathbb{Z}/3\\mathbb{Z}$ given by\n$$\nx_1=\\cdots=x_{k-1}=0,\\qquad x_k=1,\\qquad\nx_n=x_{n-1}+x_{n-k}^2\\quad(n\\ge k+1).\n$$\nLet $N_A(k)$ be its least positive eventual period, the least integer $p\\ge 1$ for which there is an integer $m\\ge 0$ with $x_{n+p}=x_n$ for all $n>m$.\n\nSuppose $k\\equiv 2$ or $3\\pmod 4$ and $N_A(k)=4$. Put $G=\\lceil (k-1)/4\\rceil$. A run with $G$ gaps starts at an integer $r\\ge k+1$ and has zeros exactly at $r,r+4,\\ldots,r+4G$ within the interval $[r,r+4G]$. Let $z(k)$ be the least endpoint $r+4G$ of such a run, and let $\\mu_A(k)$ be the least integer $\\mu\\ge 0$ with $x_{n+4}=x_n$ for every $n>\\mu$.\n\nThe conjecture asserts that for every such $k$,\n$$\nz(k)-\\mu_A(k)=6.\n$$",
+          "title": "Finch’s Conjecture 23 on the capture point and preperiod of recurrence (A)",
+          "value": "The conjecture asks whether the first run long enough for the capture criterion always ends exactly six terms after the least preperiod of recurrence (A)."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$，在 $\\mathbb{Z}/3\\mathbb{Z}$ 中定义序列 $(x_n)_{n\\ge 1}$：\n$$\nx_1=\\cdots=x_{k-1}=0,\\qquad x_k=1,\\qquad\nx_n=x_{n-1}+x_{n-k}^2\\quad(n\\ge k+1).\n$$\n记 $N_A(k)$ 为最小的整数 $p\\ge 1$，使得存在整数 $m\\ge 0$，对所有 $n>m$ 均有 $x_{n+p}=x_n$。\n\n设 $k\\equiv 2$ 或 $3\\pmod 4$，且 $N_A(k)=4$。令 $G=\\lceil (k-1)/4\\rceil$。有 $G$ 个间隔的零串从整数 $r\\ge k+1$ 开始，区间 $[r,r+4G]$ 内的零恰好位于 $r,r+4,\\ldots,r+4G$。记 $z(k)$ 为这类零串的最小终点 $r+4G$，并记 $\\mu_A(k)$ 为使所有 $n>\\mu$ 均满足 $x_{n+4}=x_n$ 的最小整数 $\\mu\\ge 0$。\n\n猜想断言，对每个满足上述条件的 $k$，都有\n$$\nz(k)-\\mu_A(k)=6.\n$$",
+          "title": "Finch 关于递推 (A) 捕获点与预周期之差的猜想 23",
+          "value": "本题问递推 (A) 中首个达到捕获判据所需长度的零串，其终点指标是否始终比最小预周期大 6。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Steven Finch"
+        ],
+        "locator": "§7, Conjecture 23 and Definitions 21–22, printed and PDF p. 9. Definition 15 begins on p. 6.",
+        "path": "README.md",
+        "prior_credit": "Steven Finch posed Conjecture 23 in arXiv:2610.34300v1 and gave numerical evidence on p. 10. The TrureTuring team formalized the counterexample at k = 2, where the least eventual period is 4, the preperiod is 0, and the least capture endpoint is 9.",
+        "revision": "3177bcf0029bbef1f52de713546be3d671a6ca1f",
+        "sha256": "109dc9b78f3df8d29750915c59b05680d659511a872d9a6c49a7d3f9be7019a9"
+      },
+      "state": "preparing",
+      "target_digest": "fb9cdf60f77549f2ffd70eb32c542be878d061a186f5a1f4b2ad41c28614f15b"
+    }
+  }
 }
