@@ -24,6 +24,30 @@
           "value": "本题问递推 (A) 中首个达到捕获判据所需长度的零串，其终点指标是否始终比最小预周期大 6。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence first applies at n = k + 1. Index zero is unused, a run may continue beyond its endpoints, and the strict n > μ test admits μ = 0. The accompanying last-disagreement paraphrase presupposes a disagreement, whereas the explicit first sentence of Definition 22 covers the purely periodic k = 2 case.",
+        "correspondence": {
+          "conclusion": "The target requires both least indices to exist and their difference in ℤ to equal six. This is the direction of the conjecture as stated.",
+          "correspondence": "Positive-index recursion gives existence and uniqueness by induction. The period hypothesis and capture criterion supply the two nonempty candidate sets. IsLeast pins their unique minima, so the existential clause is exactly the conjectured identity for the source sequence.",
+          "definitions": "The definitions encode the seeded sequence in ZMod 3, positive eventual periods, the ceiling gap count, the exact zero run, and the two least natural indices.",
+          "hypotheses": "Every k is at least two. The source sequence satisfies recurrence (A), k has remainder two or three modulo four, and the least positive eventual period is four.",
+          "reviewer": "site-review-yPhVvYvIaE_ZkTM11vD0Zot6DcxzxL1Ka3d897SGzDE",
+          "scope": "The target covers Finch's original Conjecture 23, including k = 2. Remark 24 gives a local restatement and page 10 reports examples of the same conjecture. Remark 20 asks a separate run-attainment question.",
+          "source_statement": "Steven Finch, Three Quadratic Recurrences Modulo 3: What We Can Prove and What We Can Guess, arXiv:2610.34300v1, §7, page 9, Conjecture 23 and Definitions 21–22, using §1 and Definition 15."
+        },
+        "dependencies": "The original PDF provides the recurrence in §1 and §7, the period-four shapes and capture criterion in Propositions 12–13, the run in Definition 15, and the two minima in Definitions 21–22. The Lean statement independently expresses all these data in the frozen target.",
+        "domains": "The guards restrict natural k and sequence arguments to the original positive domains. The values lie in ZMod 3, the two least indices are natural, and subtraction takes place in ℤ.",
+        "evidence": {
+          "audit_sha256": "a01ec7e971edfa2a839991ebed7f14c09ab09d7ed822e062a6d3f195092a02f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e648bfe951bd4e1ca058228364bbebd2b0787ebfc4fe57bdab50300acf5f20c2"
+        },
+        "nonvacuity": "For every k ≥ 2 the initial data and recursion determine the positive-index sequence. The k = 2 recurrence witnesses the full hypothesis, with period four, G = 1, least capture endpoint nine, and least preperiod zero.",
+        "preparer": "site-publication-3177bcf0029bbef1f52de713546be3d671a6ca1f",
+        "reviewer": "site-review-yPhVvYvIaE_ZkTM11vD0Zot6DcxzxL1Ka3d897SGzDE",
+        "source_sha256": "109dc9b78f3df8d29750915c59b05680d659511a872d9a6c49a7d3f9be7019a9",
+        "target_digest": "fb9cdf60f77549f2ffd70eb32c542be878d061a186f5a1f4b2ad41c28614f15b"
+      },
       "source": {
         "authors": [
           "Steven Finch"
@@ -34,7 +58,7 @@
         "revision": "3177bcf0029bbef1f52de713546be3d671a6ca1f",
         "sha256": "109dc9b78f3df8d29750915c59b05680d659511a872d9a6c49a7d3f9be7019a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fb9cdf60f77549f2ffd70eb32c542be878d061a186f5a1f4b2ad41c28614f15b"
     }
   }
